@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import '@uiw/react-md-editor/markdown-editor.css';
+@import '@uiw/react-markdown-preview/markdown.css';
 
 :root {
   --background: #ffffff;
@@ -38,4 +40,80 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* MDEditor customizations */
+.w-md-editor {
+  background-color: transparent !important;
+}
+
+.w-md-editor.w-md-editor-focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+.w-md-editor-text-pre,
+.w-md-editor-text-input,
+.w-md-editor-text {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+/* Markdown preview in cards */
+.line-clamp-3 .wmde-markdown {
+  background-color: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+.line-clamp-3 .wmde-markdown h1,
+.line-clamp-3 .wmde-markdown h2,
+.line-clamp-3 .wmde-markdown h3,
+.line-clamp-3 .wmde-markdown h4,
+.line-clamp-3 .wmde-markdown h5,
+.line-clamp-3 .wmde-markdown h6 {
+  margin: 0 !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+.line-clamp-3 .wmde-markdown p {
+  margin: 0 !important;
+  color: inherit !important;
+}
+
+.line-clamp-3 .wmde-markdown code {
+  background-color: rgba(107, 114, 126, 0.1) !important;
+  color: #374151 !important;
+  padding: 0.125rem 0.25rem !important;
+  border-radius: 0.25rem !important;
+  font-size: 0.875em !important;
+}
+
+.line-clamp-3 .wmde-markdown pre {
+  background-color: rgba(107, 114, 126, 0.1) !important;
+  color: #374151 !important;
+  padding: 0.5rem !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.875rem !important;
+  margin: 0.5rem 0 !important;
+}
+
+.line-clamp-3 .wmde-markdown ul,
+.line-clamp-3 .wmde-markdown ol {
+  margin: 0 !important;
+  padding-left: 1rem !important;
+}
+
+.line-clamp-3 .wmde-markdown li {
+  margin: 0 !important;
+}
+
+.line-clamp-3 .wmde-markdown blockquote {
+  margin: 0.5rem 0 !important;
+  padding: 0 0.75rem !important;
+  border-left: 0.25rem solid #d1d5db !important;
+  color: #6b7280 !important;
+  font-style: italic !important;
 }

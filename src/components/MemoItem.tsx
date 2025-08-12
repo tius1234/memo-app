@@ -1,14 +1,21 @@
 'use client'
 
+import MDEditor from '@uiw/react-md-editor'
 import { Memo, MEMO_CATEGORIES } from '@/types/memo'
 
 interface MemoItemProps {
   memo: Memo
   onEdit: (memo: Memo) => void
-  onDelete: (id: string) => void
+  onDelete: (id: string) => Promise<void>
+  onView?: (memo: Memo) => void
 }
 
-export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
+export default function MemoItem({
+  memo,
+  onEdit,
+  onDelete,
+  onView,
+}: MemoItemProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString)
     return date.toLocaleDateString('ko-KR', {
@@ -31,8 +38,19 @@ export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
     return colors[category as keyof typeof colors] || colors.other
   }
 
+  const handleCardClick = (e: React.MouseEvent) => {
+    // 버튼 클릭 시에는 카드 클릭 이벤트를 무시
+    if ((e.target as HTMLElement).closest('button')) {
+      return
+    }
+    onView?.(memo)
+  }
+
   return (
-    <div className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200">
+    <div
+      className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
+      onClick={handleCardClick}
+    >
       {/* 헤더 */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex-1">
@@ -74,9 +92,14 @@ export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
             </svg>
           </button>
           <button
-            onClick={() => {
+            onClick={async () => {
               if (window.confirm('정말로 이 메모를 삭제하시겠습니까?')) {
-                onDelete(memo.id)
+                try {
+                  await onDelete(memo.id)
+                } catch (error) {
+                  console.error('Failed to delete memo:', error)
+                  alert('메모 삭제에 실패했습니다. 다시 시도해주세요.')
+                }
               }
             }}
             className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
@@ -101,9 +124,19 @@ export default function MemoItem({ memo, onEdit, onDelete }: MemoItemProps) {
 
       {/* 내용 */}
       <div className="mb-4">
-        <p className="text-gray-700 text-sm leading-relaxed line-clamp-3">
-          {memo.content}
-        </p>
+        <div className="text-gray-700 text-sm leading-relaxed line-clamp-3">
+          <div data-color-mode="light">
+            <MDEditor.Markdown
+              source={memo.content}
+              style={{
+                whiteSpace: 'unset',
+                backgroundColor: 'transparent',
+                fontSize: '14px',
+                lineHeight: '1.5',
+              }}
+            />
+          </div>
+        </div>
       </div>
 
       {/* 태그 */}
